@@ -49,7 +49,14 @@
     .divider { margin: 0 8px; color: #777; }
     header { display: flex; align-items: center; gap: 32px; padding: 6px 16px 4px; }
     header:lang(zh-CN) { line-height: 1.65; }
-    .portrait { width: 30%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+    .portrait {
+      flex: none;
+      width: clamp(136px, 18vw, 184px);
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 50%;
+      background: #e3e3e3;
+    }
     h1, h2, h3, p { margin: 0; }
     h1, h2 { font-weight: normal; line-height: 1.3; }
     h1 { font-size: 32px; text-align: center; margin-bottom: 10px; }
@@ -73,6 +80,7 @@
       body { font-size: 14px; }
       nav { padding-top: 13px; }
       header { flex-direction: column-reverse; padding-top: 8px; gap: 12px; }
+      .portrait { width: clamp(96px, 28vw, 120px); }
       h1 { font-size: 29px; }
       article { grid-template-columns: 31% 1fr; gap: 14px; padding: 16px; }
       .featured .figure { grid-row: auto; }
@@ -109,8 +117,7 @@
           <a href="https://github.com/qizjiang" rel="me">GitHub</a>
         </p>
       </div>
-      <!-- 添加照片时，取消下一行的注释。 -->
-      <!-- <img class="portrait" src="images/profile.jpg" alt="Qizhi Jiang"> -->
+      <img class="portrait" src="images/profile.jpg" alt="">
     </header>
 
     <section id="research">
