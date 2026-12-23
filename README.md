@@ -16,5 +16,3 @@ Personal site of Qizhi Jiang (qizhijiang), [@qizjiang on GitHub](https://github.
 ## 在 GitHub 维护
 
 [个人主页](https://qizjiang.github.io/) 通过 [qizjiang/qizjiang.github.io](https://github.com/qizjiang/qizjiang.github.io) 的 `main` 分支发布。在 **Settings → Pages** 选择 **Deploy from a branch → main → / (root)**。以后直接在 GitHub 编辑 `index.html` 并提交即可。
-
-页面布局参考 [Haodong Zhang 的个人主页](https://0aqz0.github.io/)。
