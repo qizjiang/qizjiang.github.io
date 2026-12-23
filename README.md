@@ -1,4 +1,8 @@
-# Qizhi Jiang 的个人主页
+# [Qizhi Jiang](https://qizjiang.github.io/)
+
+Personal site of Qizhi Jiang (qizhijiang), [@qizjiang on GitHub](https://github.com/qizjiang). I work on robot motion control and System0 at X Square Robot.
+
+## 本地预览与编辑
 
 双击 [index.html](index.html) 即可预览。页面默认英文，右上角可切换中文。在网址末尾加 `?lang=zh` 可直接打开中文页。无须安装依赖或运行构建命令。
 
