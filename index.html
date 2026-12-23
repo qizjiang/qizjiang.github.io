@@ -28,15 +28,15 @@
     nav { text-align: right; font-size: 14px; padding: 18px 18px 0; }
     nav [aria-current] { color: #161616; }
     .divider { margin: 0 8px; color: #777; }
-    header { display: flex; align-items: center; gap: 32px; padding: 6px 20px 14px; }
+    header { display: flex; align-items: center; gap: 32px; padding: 6px 16px 4px; }
+    header:lang(zh-CN) { line-height: 1.65; }
     .portrait { width: 30%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
     h1, h2, h3, p { margin: 0; }
     h1, h2 { font-weight: normal; line-height: 1.3; }
-    h1 { font-size: 32px; text-align: center; margin: 0 0 18px; }
-    header p + p { margin-top: 12px; }
-    header p + p a { white-space: nowrap; }
-    .contact { text-align: center; margin-top: 18px; }
-    h2 { font-size: 23px; margin: 22px 16px 14px; }
+    h1 { font-size: 32px; text-align: center; margin-bottom: 10px; }
+    .employer { white-space: nowrap; }
+    .contact { text-align: center; margin-top: 10px; }
+    h2 { font-size: 23px; margin: 16px 16px 12px; }
     article { display: grid; grid-template-columns: max(168px, 20%) 1fr; gap: 22px; align-items: center; padding: 18px 16px; }
     article.featured { background: #ffffd0; row-gap: 8px; }
     .featured .figure { grid-row: span 2; }
@@ -53,9 +53,8 @@
     @media (max-width: 600px) {
       body { font-size: 14px; }
       nav { padding-top: 13px; }
-      header { flex-direction: column-reverse; padding: 12px 18px; gap: 12px; }
+      header { flex-direction: column-reverse; padding-top: 8px; gap: 12px; }
       h1 { font-size: 29px; }
-      h2 { margin-top: 17px; }
       article { grid-template-columns: 31% 1fr; gap: 14px; padding: 16px; }
       .featured .figure { grid-row: auto; }
       .featured .description { grid-column: 1 / -1; }
@@ -80,14 +79,11 @@
     <header id="about">
       <div>
         <h1>Qizhi Jiang</h1>
-        <div lang="en">
-          <p>I earned my master’s degree from <a href="https://english.hust.edu.cn/">Huazhong University of Science and Technology</a> in 2025. My advisor at the <a href="https://mse.hust.edu.cn/xygk/gjjpt/gjjkypt/znzzzbyjsqgzdsys.htm">State Key Laboratory of Intelligent Manufacturing Equipment and Technology</a> was Professor <a href="https://en-mse.hust.edu.cn/info/1067/1200.htm">Caihua Xiong</a>, a Changjiang Distinguished Professor and a recipient of the National Science Fund for Distinguished Young Scholars. I received China’s National Scholarship in 2020.</p>
-          <p>In 2025, I joined <a href="https://roboticsx.tencent.com/">Tencent Robotics X</a> to develop robot motion control algorithms. In October 2026, I joined <a href="https://x2robot.com/en/about">X Square Robot</a>, where I work on training and aligning System0.</p>
-        </div>
-        <div lang="zh-CN">
-          <p>2025 年，我在华中科技大学<a href="https://mse.hust.edu.cn/xygk/gjjpt/gjjkypt/znzzzbyjsqgzdsys.htm">智能制造装备与技术全国重点实验室</a>取得硕士学位，师从教育部长江学者特聘教授、国家杰出青年科学基金获得者<a href="https://imese.hust.edu.cn/info/1273/1379.htm">熊蔡华教授</a>。我曾于 2020 年获得国家奖学金。</p>
-          <p>2025 年，我加入<a href="https://roboticsx.tencent.com/">腾讯 RoboticsX</a>，从事机器人运动控制算法研发。2026 年 10 月，我加入<a href="https://x2robot.com/">自变量机器人</a>，目前从事 System0 的训练与对齐工作。</p>
-        </div>
+        <p lang="en">
+          I earned my master’s degree from <a href="https://english.hust.edu.cn/">Huazhong University of Science and Technology</a> in 2025. My advisor at the <a href="https://mse.hust.edu.cn/xygk/gjjpt/gjjkypt/znzzzbyjsqgzdsys.htm">State Key Laboratory of Intelligent Manufacturing Equipment and Technology</a> was Professor <a href="https://en-mse.hust.edu.cn/info/1067/1200.htm">Caihua Xiong</a>, a Changjiang Distinguished Professor and a recipient of the National Science Fund for Distinguished Young Scholars. I received China’s National Scholarship in 2020.
+          I joined <a class="employer" href="https://roboticsx.tencent.com/">Tencent Robotics X</a> in June 2025 to develop robot motion control algorithms. In October 2026, I moved to <a class="employer" href="https://x2robot.com/en/about">X Square Robot</a>, where I work on training and aligning System0.
+        </p>
+        <p lang="zh-CN">2025 年，我在华中科技大学<a href="https://mse.hust.edu.cn/xygk/gjjpt/gjjkypt/znzzzbyjsqgzdsys.htm">智能制造装备与技术全国重点实验室</a>取得硕士学位，师从教育部长江学者特聘教授、国家杰出青年科学基金获得者<a href="https://imese.hust.edu.cn/info/1273/1379.htm">熊蔡华教授</a>。我曾于 2020 年获得国家奖学金。2025 年 6 月，我加入<a class="employer" href="https://roboticsx.tencent.com/">腾讯 RoboticsX</a>，从事机器人运动控制算法研发。2026 年 10 月，我加入<a class="employer" href="https://x2robot.com/">自变量机器人</a>，目前从事 System0 的训练与对齐工作。</p>
         <p class="contact">
           <a href="mailto:qizhijiang06@gmail.com">email</a>
           <span class="divider" aria-hidden="true">/</span>
