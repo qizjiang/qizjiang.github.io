@@ -1,0 +1,58 @@
+---
+import { render } from 'astro:content'
+import { ArrowLeft, ArrowUpRight, Clock3, Download, FileText } from '@lucide/astro'
+import Site from '../../layouts/Site.astro'
+import GitHub from '../../components/GitHub.astro'
+import { labels, published, displayDate, isoDate, type Entry } from '../../library'
+import 'katex/dist/katex.min.css'
+import '../../styles/prose.css'
+
+export async function getStaticPaths() {
+  return (await published()).filter(entry => !entry.data.pending).map(entry => ({
+    params: { section: entry.collection, id: entry.id },
+    props: { entry },
+  }))
+}
+
+interface Props { entry: Entry }
+const { entry } = Astro.props
+const { data, collection } = entry
+const project = entry.collection === 'projects' ? entry.data : null
+const { Content, headings } = await render(entry)
+const sections = headings.filter(h => h.depth === 2)
+const text = (entry.body || '').replace(/<[^>]*>/g, '').replace(/\s/g, '')
+const minutes = Math.max(1, Math.ceil(text.length / 420))
+---
+<Site title={data.title} description={data.description} cover={data.cover}>
+  <div class:list={['reader', { solo: sections.length < 2 }]}>
+    <article>
+      <a href={`/${collection}/`} class="back"><ArrowLeft size={17}/>全部{labels[collection]}</a>
+      <h1>{data.title}</h1>
+      <div class="meta">
+        {data.draft && <strong>草稿</strong>}
+        {data.example && <span class="kind">示例文章</span>}
+        <time datetime={isoDate(data.date)}>{displayDate(data.date)}</time>
+        {collection === 'posts' && <span><Clock3 size={14}/>约 {minutes} 分钟</span>}
+        {data.tags.map(tag => <span class="tag">#{tag}</span>)}
+      </div>
+      <p class="lead">{data.description}</p>
+      {project?.video && <video controls playsinline preload="none" poster={project.poster ?? data.cover} aria-label={data.title + ' · 项目演示'} src={project.video}>
+        <a href={project.video}>打开演示视频</a>
+      </video>}
+      {project && (project.report || project.video || project.demo || project.repo) && <div class="actions">
+        {project.report && <a class="button primary" href={project.report} target="_blank" rel="noopener noreferrer"><FileText size={17}/>阅读报告<ArrowUpRight size={16}/></a>}
+        {project.report && <a class="button" href={project.report} download><Download size={17}/>下载 PDF</a>}
+        {project.video && <a class="button" href={project.video} download><Download size={17}/>下载视频</a>}
+        {project.demo && <a class="button primary" href={project.demo} target="_blank" rel="noopener noreferrer">在线查看<ArrowUpRight size={17}/></a>}
+        {project.repo && <a class="button" href={project.repo} target="_blank" rel="noopener noreferrer"><GitHub/>查看源码</a>}
+      </div>}
+      {data.cover && !project?.video && <img class="reader-cover" width="960" height="480" src={data.cover} alt=""/>}
+      <div class="prose"><Content /></div>
+      <a href={`/${collection}/`} class="back end"><ArrowLeft size={17} />返回{labels[collection]}列表</a>
+    </article>
+    {sections.length > 1 && <aside aria-label="本页目录">
+      <strong>本页目录</strong>
+      {sections.map(heading => <a href={`#${heading.slug}`}>{heading.text}</a>)}
+    </aside>}
+  </div>
+</Site>

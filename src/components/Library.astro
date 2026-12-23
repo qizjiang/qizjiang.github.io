@@ -1,0 +1,50 @@
+---
+import { ArrowRight, ArrowUpRight, FileText, FolderCode, Layers2, NotebookPen } from '@lucide/astro'
+import { displayDate, isoDate, labels, link, published, type Entry } from '../library'
+interface Props { collection?: Entry['collection'] }
+const { collection } = Astro.props
+const items = (await published()).filter(entry => !collection || entry.collection === collection)
+const home = !collection
+const allProjects = home && items.length > 0 && items.every(entry => entry.collection === 'projects')
+const topics = [...new Set(items.flatMap(entry => home ? [labels[entry.collection]] : entry.data.tags))]
+const limit = home ? 6 : items.length
+---
+<section class="library" data-library data-limit={limit}>
+  <div class="library-head">
+    {home && <h2>{allProjects ? '最新工作' : '最近更新'}<svg aria-hidden="true" width="25" height="24" viewBox="0 0 25 24" fill="none">
+      <path d="M5 11Q6 6 6 3M11 14Q15 8 18 6M14 20Q18 18 23 18" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+    </svg></h2>}
+    {allProjects && <a class="all-work" href="/projects/">全部项目 <ArrowRight size={17}/></a>}
+    {topics.length > 1 && <div class="filters" role="group" aria-label="筛选内容">
+      {['', ...topics].map(topic => <button data-filter={topic} aria-pressed={topic === ''}>{topic || '全部'}</button>)}
+    </div>}
+  </div>
+  <div class:list={['grid', { pair: items.length <= 2 }]} aria-live="polite">
+    {items.map((item, index) => {
+      const { data, collection: kind } = item
+      const Icon = kind === 'projects' ? FolderCode : FileText
+      const Art = kind === 'projects' ? Layers2 : NotebookPen
+      return (
+        <a class:list={['card', { pending: data.pending }]} id={item.id} href={data.pending ? undefined : link(item)} data-topics={JSON.stringify(home ? [labels[kind]] : data.tags)} hidden={index >= limit}>
+          <div class="cover">
+            {data.cover
+              ? <img width="960" height="480" src={data.cover} alt="" loading={index < 3 ? 'eager' : 'lazy'} />
+              : <Art size={60} stroke-width={1.4} />}
+          </div>
+          <div class="card-content">
+            <div class="meta">
+              <span class="kind"><Icon size={15} />{labels[kind]}{data.example && '示例'}</span>
+              {data.draft && <strong>草稿</strong>}
+              {data.pending && <span class="pending-mark">待补充</span>}
+              <time datetime={isoDate(data.date)}>{displayDate(data.date)}</time>
+            </div>
+            <h3>{data.title}{!data.pending && <ArrowUpRight size={19} />}</h3>
+            <p>{data.description}</p>
+          </div>
+        </a>
+      )
+    })}
+  </div>
+  {items.length === 0 && <p class="empty">还没有公开的{collection ? labels[collection] : '内容'}。</p>}
+  {items.length > limit && <button class="button more">显示更多</button>}
+</section>

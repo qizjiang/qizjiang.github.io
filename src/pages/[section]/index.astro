@@ -1,0 +1,21 @@
+---
+import Site from '../../layouts/Site.astro'
+import Library from '../../components/Library.astro'
+import { labels, published } from '../../library'
+
+export async function getStaticPaths() {
+  const items = await published()
+  return (['posts', 'projects'] as const).filter(section =>
+    section === 'projects' || items.some(entry => entry.collection === section)
+  ).map(section => ({
+    params: { section }, props: { section }
+  }))
+}
+const { section } = Astro.props
+---
+<Site title={labels[section]}>
+  <div class="archive">
+    <h1>{labels[section]}</h1>
+    <Library collection={section} />
+  </div>
+</Site>
