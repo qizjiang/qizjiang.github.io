@@ -16,7 +16,7 @@
     html[lang="en"] main [lang="zh-CN"], html[lang="zh-CN"] main [lang="en"]:not(.shared) { display: none; }
     body {
       margin: 0 auto;
-      max-width: 800px;
+      max-width: 1060px;
       padding: 0 0 40px;
       background: white;
       color: #161616;
@@ -37,15 +37,19 @@
     header p + p a { white-space: nowrap; }
     .contact { text-align: center; margin-top: 18px; }
     h2 { font-size: 23px; margin: 22px 16px 14px; }
-    article { display: grid; grid-template-columns: 168px 1fr; gap: 22px; align-items: center; padding: 18px 16px; }
+    article { display: grid; grid-template-columns: max(168px, 20%) 1fr; gap: 22px; align-items: center; padding: 18px 16px; }
     article.featured { background: #ffffd0; row-gap: 8px; }
     .featured .figure { grid-row: span 2; }
-    .featured .description { grid-column: 2; line-height: 1.52; }
+    .featured .description { grid-column: 2; line-height: 1.52; text-wrap: pretty; }
+    .description strong { white-space: nowrap; }
     article .figure { display: block; cursor: zoom-in; }
     article .figure:focus-visible { outline: 2px solid #1772d0; outline-offset: 3px; }
     article img { display: block; width: 100%; height: auto; }
     h3 { font-size: 16px; line-height: 1.35; }
     time { display: block; margin: 3px 0 8px; font-size: 14px; color: #565656; }
+    @media (max-width: 799px) {
+      .description .detail { display: none; }
+    }
     @media (max-width: 600px) {
       body { font-size: 14px; }
       nav { padding-top: 13px; }
@@ -114,9 +118,9 @@
           </p>
         </div>
         <p class="description shared" lang="en">
-          We chose vision-guided model predictive control to plan each catch. A PPO-trained residual policy fine-tunes the cup’s position, tilt, and timing.
-          The ball moves fast, and no two tosses are alike. Small errors can compound across tightly coupled perception, planning, and control stages. Even a slight mismatch in position or speed at contact can make the ball bounce out.
-          With System0’s precise, low-latency tracking and our hands-on engineering experience, we went from design to deployment on a real robot in just <strong>two days</strong>.
+          We paired vision-guided MPC with a PPO-trained residual policy to catch fast, unpredictable tosses.
+          <span class="detail">Small delays in perception, planning, or control can throw off the cup’s position or speed at contact.</span>
+          With System0<span class="detail">’s precise, low-latency tracking and our engineering experience</span>, we went from design to hardware in <strong>two days</strong>.
         </p>
       </article>
 
