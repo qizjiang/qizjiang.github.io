@@ -159,14 +159,6 @@
       if (document.documentElement.lang === 'zh-CN') image.alt = image.dataset.zh
       image.parentElement.title = image.alt
     }
-    // 部署时可能未附带视频，只检查文件是否存在，不预加载视频内容。
-    const demo = document.querySelector('#kendama a[type="video/mp4"]')
-    if (demo && location.protocol !== 'file:') {
-      demo.hidden = true
-      fetch(demo.href, { method: 'HEAD' })
-        .then(response => { demo.hidden = !response.ok })
-        .catch(() => { demo.hidden = true })
-    }
   </script>
 </body>
 </html>

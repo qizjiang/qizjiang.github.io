@@ -2,7 +2,8 @@ node_modules/
 .astro/
 dist/
 .local/
-/media/kendama.mp4
+/media/*
+!/media/kendama.mp4
 .env*
 *.log
 .DS_Store

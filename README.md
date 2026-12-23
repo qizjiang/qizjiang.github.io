@@ -9,8 +9,8 @@ Personal site of Qizhi Jiang (qizhijiang), [@qizjiang on GitHub](https://github.
 - 修改简介和邮箱时，编辑 `index.html` 里的 `<header>`。英文和中文段落分别标有 `lang="en"` 和 `lang="zh-CN"`。
 - 添加照片时，将照片保存到 `images/profile.jpg`，取消 `class="portrait"` 那一行的 HTML 注释。
 - 新增工作时，复制一段 `<article>…</article>`，更新两种语言的文字、日期、图片和唯一的 `id`。`class="featured"` 会让整行显示淡黄色底色。
-- 剑玉条目显示接球特写，点击图片打开全景。点击日期下方的 `video` 可在新标签页播放完整演示。报告链接仍在 HTML 注释中。
-- 播放文件为 `media/kendama.mp4`，已通过 `.gitignore` 排除在 Git 之外。今后如需公开演示，将已确认可公开的版本部署到此路径即可。若服务器未提供视频，网页会自动隐藏链接。
+- 剑玉条目显示接球特写，点击图片打开全景。点击日期下方的 `video` 可在新标签页播放[完整演示](https://qizjiang.github.io/media/kendama.mp4)。首页不预加载视频。
+- 中英文页面共用 `media/kendama.mp4`，该文件随仓库公开发布。`media/` 中的其他文件默认不纳入 Git。报告链接仍在 HTML 注释中。
 - System0 的中英文页面共用 [英文结构图](images/system0-en.svg)，点击缩略图可放大查看。
 
 ## 在 GitHub 维护
