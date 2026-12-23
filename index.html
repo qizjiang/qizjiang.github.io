@@ -104,12 +104,10 @@
           <h3 lang="en">Kendama with Tianji System0</h3>
           <h3 lang="zh-CN">天机 System0 · 剑玉挑战</h3>
           <time datetime="2026-12-18"><span lang="en">December 18, 2026</span><span lang="zh-CN">2026 年 12 月 18 日</span></time>
-          <p lang="en">Demo video and technical report to follow.</p>
-          <p lang="zh-CN">演示视频和技术报告待补充。</p>
-          <!-- 材料确认可以公开后，可在这里加链接。
-          <p lang="en"><a href="media/kendama.mp4">Video</a> / <a href="media/kendama.pdf">Report</a></p>
-          <p lang="zh-CN"><a href="media/kendama.mp4">视频</a> / <a href="media/kendama.pdf">报告</a></p>
-          -->
+          <p>
+            <a href="media/kendama.mp4" type="video/mp4" target="_blank" rel="noopener">video</a>
+            <!-- <span class="divider" aria-hidden="true">/</span><a href="media/kendama.pdf">report</a> -->
+          </p>
         </div>
       </article>
 
@@ -132,6 +130,14 @@
     for (const image of document.querySelectorAll('.figure img')) {
       if (document.documentElement.lang === 'zh-CN') image.alt = image.dataset.zh
       image.parentElement.title = image.alt
+    }
+    // 部署时可能未附带视频，只检查文件是否存在，不预加载视频内容。
+    const demo = document.querySelector('#kendama a[type="video/mp4"]')
+    if (demo && location.protocol !== 'file:') {
+      demo.hidden = true
+      fetch(demo.href, { method: 'HEAD' })
+        .then(response => { demo.hidden = !response.ok })
+        .catch(() => { demo.hidden = true })
     }
   </script>
 </body>
