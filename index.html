@@ -39,6 +39,8 @@
     h2 { font-size: 23px; margin: 22px 16px 14px; }
     article { display: grid; grid-template-columns: 168px 1fr; gap: 22px; align-items: center; padding: 18px 16px; }
     article.featured { background: #ffffd0; }
+    article .figure { display: block; cursor: zoom-in; }
+    article .figure:focus-visible { outline: 2px solid #1772d0; outline-offset: 3px; }
     article img { display: block; width: 100%; height: auto; }
     h3 { font-size: 16px; line-height: 1.35; }
     time { display: block; margin: 3px 0 8px; font-size: 14px; color: #565656; }
@@ -93,7 +95,11 @@
 
       <!-- 新增工作时复制一个 article，修改图片、日期和两种语言的文字。 -->
       <article class="featured" id="kendama">
-        <img src="images/kendama.webp" alt="" width="1280" height="640">
+        <a class="figure" href="images/kendama-catch.webp" target="_blank" rel="noopener">
+          <img src="images/kendama-closeup.webp" width="388" height="278"
+               alt="Tianji holding the green ball in the kendama cup. View the full robot."
+               data-zh="天机机械手用剑玉木杯接住绿色小球。点击查看真机全景。">
+        </a>
         <div>
           <h3 lang="en">Kendama with Tianji System0</h3>
           <h3 lang="zh-CN">天机 System0 · 剑玉挑战</h3>
@@ -108,7 +114,11 @@
       </article>
 
       <article id="system0">
-        <img src="images/system0.webp" alt="" width="1280" height="640">
+        <a class="figure" href="images/system0-en.svg" target="_blank" rel="noopener">
+          <img src="images/system0-en.svg" width="2140" height="870"
+               alt="System0 hybrid forward model for a physics step. Open the full diagram in English."
+               data-zh="System0 单步混合前向模型。点击查看完整英文架构图。">
+        </a>
         <div>
           <h3>System0</h3>
           <time datetime="2026-11-13"><span lang="en">November 13, 2026</span><span lang="zh-CN">2026 年 11 月 13 日</span></time>
@@ -118,5 +128,11 @@
       </article>
     </section>
   </main>
+  <script>
+    for (const image of document.querySelectorAll('.figure img')) {
+      if (document.documentElement.lang === 'zh-CN') image.alt = image.dataset.zh
+      image.parentElement.title = image.alt
+    }
+  </script>
 </body>
 </html>
