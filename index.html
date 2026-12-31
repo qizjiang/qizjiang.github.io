@@ -62,6 +62,17 @@
     h1 { font-size: 32px; text-align: center; margin-bottom: 10px; }
     .employer { white-space: nowrap; }
     .contact { text-align: center; margin-top: 10px; }
+    .email { position: relative; display: inline-block; }
+    .email button {
+      padding: 0; border: 0; background: none; color: #1772d0;
+      font: inherit; cursor: pointer; user-select: text;
+    }
+    .email button:is(:hover, :focus-visible) { color: #c76700; text-decoration: underline; }
+    .email svg { width: 0.95em; height: 0.95em; margin-left: 4px; vertical-align: -0.12em; }
+    .email [role="status"] {
+      position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+      white-space: nowrap; font-size: 13px; line-height: 1.35; color: #454545; pointer-events: none;
+    }
     h2 { font-size: 23px; margin: 16px 16px 12px; }
     article { display: grid; grid-template-columns: max(168px, 20%) 1fr; gap: 8px 22px; align-items: center; padding: 18px 16px; }
     article.featured { background: #ffffd0; }
@@ -131,7 +142,16 @@
         </p>
         <p lang="zh-CN">2025 年，我在华中科技大学<a href="https://mse.hust.edu.cn/xygk/gjjpt/gjjkypt/znzzzbyjsqgzdsys.htm">智能制造装备与技术全国重点实验室</a>取得硕士学位，师从教育部长江学者特聘教授、国家杰出青年科学基金获得者<a href="https://imese.hust.edu.cn/info/1273/1379.htm">熊蔡华教授</a>。我曾于 2020 年获得国家奖学金。2025 年 6 月，我加入<a class="employer" href="https://roboticsx.tencent.com/">腾讯 RoboticsX</a>，从事机器人运动控制算法研发。2026 年 10 月，我加入<a class="employer" href="https://x2robot.com/">自变量机器人</a>，目前从事 System0 的训练与对齐工作。</p>
         <p class="contact">
-          <a href="mailto:qizhijiang06@gmail.com">Email</a>
+          <span class="email">
+            <span id="email-address">qizhijiang06@gmail.com</span>
+            <button type="button" hidden>
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="7" y="7" width="11" height="11" rx="2"/>
+                <path d="M4.5 13H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v.5"/>
+              </svg>
+            </button>
+            <span role="status"></span>
+          </span>
           <span class="divider" aria-hidden="true">/</span>
           <a href="https://github.com/qizjiang" rel="me">GitHub</a>
         </p>
@@ -260,6 +280,27 @@
       if (document.documentElement.lang === 'zh-CN') image.alt = image.dataset.zh
       image.parentElement.title = image.alt
     }
+
+    const address = document.getElementById('email-address')
+    const copy = document.querySelector('.email button')
+    const feedback = document.querySelector('.email [role="status"]')
+    const zh = document.documentElement.lang === 'zh-CN'
+    copy.title = zh ? '复制邮箱地址' : 'Copy email address'
+    copy.setAttribute('aria-label', copy.title + ' ' + address.textContent)
+    copy.prepend(address)
+    copy.hidden = false
+    let clearFeedback
+    copy.addEventListener('click', async () => {
+      clearTimeout(clearFeedback)
+      try {
+        await navigator.clipboard.writeText(address.textContent)
+        feedback.textContent = zh ? '已复制' : 'Copied'
+      } catch {
+        window.getSelection().selectAllChildren(address)
+        feedback.textContent = zh ? '请手动复制邮箱地址' : 'Please copy manually'
+      }
+      clearFeedback = setTimeout(() => { feedback.textContent = '' }, 2500)
+    })
   </script>
 </body>
 </html>
