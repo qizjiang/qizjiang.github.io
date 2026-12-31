@@ -71,9 +71,10 @@
     .description strong { white-space: nowrap; }
     .pending { color: #565656; white-space: nowrap; }
     .note time { margin-bottom: 0; }
-    .video-links { display: flex; align-items: center; flex-wrap: wrap; }
+    .resources, .video-links { display: flex; align-items: baseline; flex-wrap: wrap; }
     .video-links a, h3 span { white-space: nowrap; }
-    .video-links .divider { margin: 0 12px; }
+    .resources .divider { margin: 0 12px; }
+    .publication { color: #565656; }
     article .figure { display: block; }
     article .figure[href^="images/"] { cursor: zoom-in; }
     article .figure:focus-visible { outline: 2px solid #1772d0; outline-offset: 3px; }
@@ -83,6 +84,9 @@
     footer { margin-top: 12px; text-align: center; font-size: 14px; color: #565656; }
     @media (max-width: 799px) {
       .description .detail { display: none; }
+      .resources { display: block; }
+      .resources > .divider { display: none; }
+      .publication { display: block; margin-top: 3px; text-wrap: balance; }
     }
     @media (max-width: 600px) {
       body { font-size: 14px; }
@@ -93,12 +97,16 @@
       article { grid-template-columns: 31% 1fr; gap: 8px 14px; padding: 16px; }
       article > :is(.figure, img) { grid-row: auto; }
       article > p { grid-column: 1 / -1; }
-      .video-links { font-size: 13px; justify-content: space-between; max-width: 16em; }
-      .video-links:lang(zh-CN) { max-width: 12em; }
+      .resources { font-size: 13px; }
+      .video-links { justify-content: space-between; max-width: 18em; font-size: clamp(12px, 3.6vw, 13px); }
+      .video-links:lang(zh-CN) { max-width: 14em; }
       .video-links .divider { margin: 0; }
       h3 { font-size: 15px; }
       time { font-size: 13px; margin-bottom: 5px; }
       .divider { margin: 0 5px; }
+    }
+    @media (max-width: 389px) {
+      .video-links .detail { display: none; }
     }
   </style>
 </head>
@@ -197,37 +205,47 @@
       </article>
 
       <article class="demo" id="arm-compensation">
-        <a class="figure" href="https://www.bilibili.com/video/BV17jaNeJE6V/" target="_blank" rel="noopener">
+        <a class="figure" href="media/arm-compensation.mp4" type="video/mp4" target="_blank" rel="noopener">
           <img src="images/arm-compensation.webp" width="672" height="378"
-               alt="Watch the 7-DOF arm grasp a water bottle on Bilibili."
-               data-zh="在哔哩哔哩观看七自由度机械臂抓取水瓶的演示。">
+               alt="Watch the 7-DOF arm grasp a water bottle."
+               data-zh="观看七自由度机械臂抓取水瓶的演示。">
         </a>
         <div>
           <h3 lang="en">Error Identification and Online Compensation for a 7-DOF Arm</h3>
           <h3 lang="zh-CN">七自由度机械臂的误差辨识与在线补偿</h3>
           <time datetime="2024-07-06"><span lang="en">July 6, 2024</span><span lang="zh-CN">2024 年 7 月 6 日</span></time>
-          <a href="https://www.bilibili.com/video/BV17jaNeJE6V/" target="_blank" rel="noopener">video</a>
+          <p class="resources">
+            <a href="media/arm-compensation.mp4" type="video/mp4" target="_blank" rel="noopener"><span lang="en">video</span><span lang="zh-CN">视频</span></a>
+            <span class="divider" aria-hidden="true">/</span>
+            <span class="publication" lang="en">paper published (link coming soon)</span>
+            <span class="publication" lang="zh-CN">论文已发表（链接补充中）</span>
+          </p>
         </div>
         <p class="description" lang="en">In an assisted drinking task, I used nonconvex optimization to correct the arm’s pose as it grasped a bottle. Position error stayed within 1&nbsp;mm and orientation error within 0.9°.</p>
         <p class="description" lang="zh-CN">在抓取水瓶、辅助饮水的任务中，通过非凸优化在线补偿位姿误差。位置和姿态误差分别控制在 1&nbsp;mm 和 0.9° 以内。</p>
       </article>
 
       <article class="demo" id="vision-guided-manipulation">
-        <a class="figure" href="https://www.bilibili.com/video/BV1E5aNeDEEe/" target="_blank" rel="noopener">
-          <img src="images/stereo-manipulation.webp" width="672" height="378"
-               alt="Watch the second stereo vision demo of the robotic arm and hand on Bilibili."
-               data-zh="在哔哩哔哩观看双目视觉引导臂手操作的第二版演示。">
+        <a class="figure" href="media/stereo-v1.mp4" type="video/mp4" target="_blank" rel="noopener">
+          <img src="images/stereo-manipulation.webp?v=1" width="672" height="378"
+               alt="Watch the original stereo vision demo of the robotic arm and hand."
+               data-zh="观看双目视觉引导臂手操作的第一版演示。">
         </a>
         <div>
           <h3 lang="en">Dexterous Manipulation with Stereo Vision and Point Clouds</h3>
           <h3 lang="zh-CN"><span>点云与双目视觉引导的</span><span>灵巧臂手操作</span></h3>
           <time datetime="2024-07-06"><span lang="en">July 6, 2024</span><span lang="zh-CN">2024 年 7 月 6 日</span></time>
-          <p class="video-links">
-            <a href="https://www.bilibili.com/video/BV1zVaNeHE5s/" target="_blank" rel="noopener"><span lang="en">stereo v1</span><span lang="zh-CN">双目 v1</span></a>
+          <p class="resources">
+            <span class="video-links">
+              <a href="media/stereo-v1.mp4" type="video/mp4" target="_blank" rel="noopener"><span lang="en">video (<span class="detail">stereo </span>v1)</span><span lang="zh-CN">视频（双目 v1）</span></a>
+              <span class="divider" aria-hidden="true">/</span>
+              <a href="https://www.bilibili.com/video/BV1E5aNeDEEe/" target="_blank" rel="noopener"><span lang="en">stereo v2</span><span lang="zh-CN">双目 v2</span></a>
+              <span class="divider" aria-hidden="true">/</span>
+              <a href="https://www.bilibili.com/video/BV1q7aNeUEHB/" target="_blank" rel="noopener"><span lang="en">point cloud</span><span lang="zh-CN">点云</span></a>
+            </span>
             <span class="divider" aria-hidden="true">/</span>
-            <a href="https://www.bilibili.com/video/BV1E5aNeDEEe/" target="_blank" rel="noopener"><span lang="en">stereo v2</span><span lang="zh-CN">双目 v2</span></a>
-            <span class="divider" aria-hidden="true">/</span>
-            <a href="https://www.bilibili.com/video/BV1q7aNeUEHB/" target="_blank" rel="noopener"><span lang="en">point cloud</span><span lang="zh-CN">点云</span></a>
+            <span class="publication" lang="en">technical report (in preparation)</span>
+            <span class="publication" lang="zh-CN">技术报告（整理中）</span>
           </p>
         </div>
         <p class="description" lang="en">I used stereo vision or segmented point clouds to estimate object poses for grasping and insertion. In the second stereo demo, I joined trajectory segments to shorten the cycle.</p>

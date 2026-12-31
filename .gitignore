@@ -4,6 +4,8 @@ dist/
 .local/
 /media/*
 !/media/kendama.mp4
+!/media/arm-compensation.mp4
+!/media/stereo-v1.mp4
 .env*
 *.log
 .DS_Store
