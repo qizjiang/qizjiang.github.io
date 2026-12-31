@@ -63,14 +63,14 @@
     .employer { white-space: nowrap; }
     .contact { text-align: center; margin-top: 10px; }
     h2 { font-size: 23px; margin: 16px 16px 12px; }
-    article { display: grid; grid-template-columns: max(168px, 20%) 1fr; gap: 22px; align-items: center; padding: 18px 16px; }
+    article { display: grid; grid-template-columns: max(168px, 20%) 1fr; gap: 8px 22px; align-items: center; padding: 18px 16px; }
     article.featured { background: #ffffd0; }
-    article.demo { row-gap: 8px; }
-    .demo .figure { grid-row: span 2; }
-    .demo .description { grid-column: 2; line-height: 1.52; text-wrap: pretty; }
+    article > :is(.figure, img) { grid-row: span 2; }
+    article > p { grid-column: 2; text-wrap: pretty; }
+    .description { line-height: 1.52; }
     .description strong { white-space: nowrap; }
     .pending { color: #565656; white-space: nowrap; }
-    .note p { margin-top: 6px; text-wrap: pretty; }
+    .note time { margin-bottom: 0; }
     .video-links { display: flex; align-items: center; flex-wrap: wrap; }
     .video-links a, h3 span { white-space: nowrap; }
     .video-links .divider { margin: 0 12px; }
@@ -90,12 +90,9 @@
       header { flex-direction: column-reverse; padding-top: 8px; gap: 12px; }
       .portrait { width: clamp(96px, 28vw, 120px); }
       h1 { font-size: 29px; }
-      article { grid-template-columns: 31% 1fr; gap: 14px; padding: 16px; }
-      .demo .figure { grid-row: auto; }
-      .demo .description { grid-column: 1 / -1; }
-      .note { row-gap: 8px; }
-      .note div { display: contents; }
-      .note p { grid-column: 1 / -1; margin-top: 0; }
+      article { grid-template-columns: 31% 1fr; gap: 8px 14px; padding: 16px; }
+      article > :is(.figure, img) { grid-row: auto; }
+      article > p { grid-column: 1 / -1; }
       .video-links { font-size: 13px; justify-content: space-between; max-width: 16em; }
       .video-links:lang(zh-CN) { max-width: 12em; }
       .video-links .divider { margin: 0; }
@@ -162,29 +159,19 @@
         </p>
       </article>
 
-      <article id="system0">
+      <article class="note" id="system0">
         <a class="figure" href="images/system0-en.svg" target="_blank" rel="noopener">
           <img src="images/system0-en.svg" width="2140" height="870"
                alt="System0 hybrid forward model for a physics step. Open the full diagram in English."
                data-zh="System0 单步混合前向模型。点击查看完整英文架构图。">
         </a>
         <div>
-          <h3>System0</h3>
+          <h3 lang="en">System0 · A Closed-Loop Controller Trained End to End with Reinforcement Learning</h3>
+          <h3 lang="zh-CN">System0 · 通过强化学习端到端训练的闭环控制器</h3>
           <time datetime="2026-11-13"><span lang="en">November 13, 2026</span><span lang="zh-CN">2026 年 11 月 13 日</span></time>
-          <p lang="en">System0 training and alignment.</p>
-          <p lang="zh-CN">System0 的训练与对齐。</p>
         </div>
-      </article>
-
-      <!-- 这两项的发布日期待定。 -->
-      <article class="note" id="trajectory-smoothing">
-        <img src="images/trajectory-smoothing.svg" width="240" height="104" alt="">
-        <div>
-          <h3 lang="en">Optimal Trajectory Smoothing for 1&nbsp;kHz Control</h3>
-          <h3 lang="zh-CN">面向 1&nbsp;kHz 实时控制的轨迹平滑</h3>
-          <p lang="en">I used Pontryagin’s maximum principle to derive an online smoothing algorithm that satisfies boundary constraints and keeps position, velocity, and acceleration continuous.</p>
-          <p lang="zh-CN">基于庞特里亚金极大值原理，推导出满足边界约束的最优在线平滑算法，保证位置、速度和加速度连续。</p>
-        </div>
+        <p lang="en">I work on training and aligning the System0 control policy.</p>
+        <p lang="zh-CN">我参与 System0 控制策略的训练与对齐。</p>
       </article>
 
       <article class="note" id="lie-group-perturbations">
@@ -192,9 +179,21 @@
         <div>
           <h3 lang="en">Perturbation Analysis on Lie Groups</h3>
           <h3 lang="zh-CN">李群上的微小扰动分析</h3>
-          <p lang="en">I represented small perturbations in the Lie algebra and derived their effect on the corresponding group element.</p>
-          <p lang="zh-CN">用李代数刻画微小扰动，严格推导扰动对相应李群元素的影响。</p>
+          <time datetime="2026-06"><span lang="en">June 2026</span><span lang="zh-CN">2026 年 6 月</span></time>
         </div>
+        <p lang="en">I represented small perturbations in the Lie algebra and derived their effect on the corresponding group element.</p>
+        <p lang="zh-CN">用李代数刻画微小扰动，严格推导扰动对相应李群元素的影响。</p>
+      </article>
+
+      <article class="note" id="trajectory-smoothing">
+        <img src="images/trajectory-smoothing.svg" width="240" height="104" alt="">
+        <div>
+          <h3 lang="en">Optimal Trajectory Smoothing for 1&nbsp;kHz Control</h3>
+          <h3 lang="zh-CN">面向 1&nbsp;kHz 实时控制的轨迹平滑</h3>
+          <time datetime="2026-05"><span lang="en">May 2026</span><span lang="zh-CN">2026 年 5 月</span></time>
+        </div>
+        <p lang="en">I used Pontryagin’s maximum principle to derive an online smoothing algorithm that satisfies boundary constraints and keeps position, velocity, and acceleration continuous.</p>
+        <p lang="zh-CN">基于庞特里亚金极大值原理，推导出满足边界约束的最优在线平滑算法，保证位置、速度和加速度连续。</p>
       </article>
 
       <article class="demo" id="arm-compensation">
