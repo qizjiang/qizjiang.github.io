@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 104" width="240" height="104">
+  <title>Illustration of a tangent perturbation and nearby elements of a Lie group</title>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 83Q120 -17 220 83" stroke="#2072ae" stroke-width="3"/>
+    <path d="M18 63.24L84 39.48 M164 10.68V42.68" stroke="#98a7b5" stroke-dasharray="3 4" stroke-width="1.4"/>
+    <path d="M84 39.48L164 10.68 M154 9.6L164 10.68L157 18" stroke="#d17632" stroke-width="2.5"/>
+  </g>
+  <circle cx="84" cy="39.48" r="4" fill="#d17632"/>
+  <circle cx="164" cy="42.68" r="4" fill="#d17632"/>
+  <g font-family="Georgia,serif" font-size="18" font-style="italic" fill="#364759">
+    <text x="81" y="59">g</text>
+    <text x="156" y="63">g′</text>
+    <text x="114" y="19" fill="#ac591a">δ</text>
+    <text x="209" y="62" fill="#2072ae">G</text>
+  </g>
+</svg>

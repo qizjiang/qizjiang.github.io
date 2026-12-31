@@ -8,10 +8,11 @@ Personal site of Qizhi Jiang (qizhijiang), [@qizjiang on GitHub](https://github.
 
 - 修改简介和邮箱时，编辑 `index.html` 里的 `<header>`。英文和中文段落分别标有 `lang="en"` 和 `lang="zh-CN"`。
 - 更换头像时，用自己的照片覆盖 `images/profile.jpg` 并提交即可。中英文页面共用这张照片，显示时自动居中裁成圆形。
-- 新增工作时，复制一段 `<article>…</article>`，更新两种语言的文字、日期、图片和唯一的 `id`。`class="featured"` 会让整行显示淡黄色底色。
+- 新增工作时，复制一段 `<article>…</article>`，更新两种语言的文字、日期、图片和唯一的 `id`。有日期的项目按时间倒序排列。轨迹平滑和李群两项目前用示意图，确认发表日期后再补上 `<time>` 并调整顺序。
 - 剑玉条目显示接球特写，点击图片打开全景。点击日期下方的 `video` 可在新标签页播放[完整演示](https://qizjiang.github.io/media/kendama.mp4)。首页不预加载视频。
-- 中英文页面共用 `media/kendama.mp4`，该文件随仓库公开发布。`media/` 中的其他文件默认不纳入 Git。报告链接仍在 HTML 注释中。
+- 中英文页面共用 `media/kendama.mp4`，该文件随仓库公开发布。`media/` 中的其他文件默认不纳入 Git。剑玉论文上线后，将两处 `class="pending"` 的提示替换为指向 arXiv 摘要页的链接。
 - System0 的中英文页面共用 [英文结构图](images/system0-en.svg)，点击缩略图可放大查看。
+- 两项早期工作的日期取自哔哩哔哩视频详情页（北京时间）。机械臂条目对应[误差补偿演示](https://www.bilibili.com/video/BV17jaNeJE6V/)，灵巧操作条目汇总[双目 v1](https://www.bilibili.com/video/BV1zVaNeHE5s/)、[双目 v2](https://www.bilibili.com/video/BV1E5aNeDEEe/) 和[点云演示](https://www.bilibili.com/video/BV1q7aNeUEHB/)。
 
 ## 在 GitHub 维护
 
